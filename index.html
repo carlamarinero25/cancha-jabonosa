@@ -285,6 +285,12 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
 @media (max-width:560px){.hero .promise .p1{font-size:.85rem}.hero .promise .p2{font-size:.98rem}.hero .promise svg{width:28px;height:28px}
   .hero .cta-row{flex-wrap:nowrap;gap:8px}.hero .cta-row .btn{flex:1;padding:.85em .6em;font-size:.92rem;white-space:nowrap}.hero .cta-row .btn-ghost{font-size:0}.hero .cta-row .btn-ghost::after{content:"Ver precios";font-size:.92rem}}
 
+/* Botón flotante de WhatsApp */
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font:800 .95rem var(--f-body);padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .15s ease}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float svg{width:26px;height:26px;flex:none}
+@media (max-width:560px){.wa-float{padding:14px}.wa-float span{display:none}}
+
 /* Barra fija móvil */
 .mbar{display:none}
 
@@ -609,12 +615,13 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
   </div>
 </section>
 </main>
+<a class="wa-float" id="waFloat" href="https://wa.me/5492645182184?text=%C2%A1Hola!%20Tengo%20una%20consulta%20sobre%20la%20cancha%20jabonosa" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.1c1.8 1 3.9 1.6 6 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.2 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.2 16 5.2s10.7 4.6 10.7 10.4S21.9 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg><span>Consultas por WhatsApp</span></a>
 
 <footer>
   <div class="wrap">
     <div class="foot-brand"><svg class="foot-logo" viewBox="4 0 232 120" role="img" aria-label="Cancha Jabonosa San Juan"><g fill="#3FDB63" opacity=".85"><circle cx="196" cy="18" r="7"/><circle cx="212" cy="9" r="4"/><circle cx="222" cy="24" r="2.5"/></g><text x="10" y="44" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="40" fill="#FFFFFF">CANCHA</text><text x="10" y="92" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="52" fill="#3FDB63">JAB</text><g transform="translate(104 73.5) scale(.88)"><circle r="21" fill="#fff" stroke="#0C2A1D" stroke-width="3"/><path d="M0 -11 L8.5 -4.9 L5.2 5.1 H-5.2 L-8.5 -4.9 Z" fill="#0C2A1D"/><path d="M0 -11V-20M8.5 -4.9l8.6-3.4M5.2 5.1l5 7.6M-5.2 5.1l-5 7.6M-8.5 -4.9l-8.6-3.4" stroke="#0C2A1D" stroke-width="2.4"/></g><text x="121.5" y="92" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="52" fill="#3FDB63">NOSA</text><text x="12" y="112" font-family="Figtree,sans-serif" font-weight="800" font-size="11" fill="#9BB8A9" letter-spacing="6">SAN JUAN</text></svg><p>La única cancha de fútbol jabonoso de San Juan</p></div>
     <div class="foot-contact">
-      <p>WhatsApp: <b class="num" id="footNum" style="color:#E6F4EC"></b></p>
+      <p>WhatsApp: <a class="num" id="footNum" href="https://wa.me/5492645182184" target="_blank" rel="noopener"></a></p>
       <p>Instagram: <a href="https://www.instagram.com/cancha_jabonosa_sanjuan" target="_blank" rel="noopener">@cancha_jabonosa_sanjuan</a></p>
     </div>
   </div>
