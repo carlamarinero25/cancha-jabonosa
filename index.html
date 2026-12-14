@@ -146,7 +146,10 @@ dialog.vid .close{margin:10px auto 0;display:block}
 .event p{color:var(--muted);font-size:.95rem}
 
 /* Precios — marcador */
-.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.score .tag{align-self:flex-start;background:#3FDB63;color:#0C2A1D;font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.score .t{display:flex;flex-direction:column;gap:2px}
+.score .t small{font-size:.85rem;opacity:.8}
 .score{border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line)}
 .score.night{background:#0C2A1D;color:#E6F4EC;border-color:#0C2A1D}
 .score.night .muted{color:#9BB8A9}
@@ -215,9 +218,11 @@ textarea{min-height:84px;resize:vertical}
 .cal-legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
-.slots button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 0;font:700 .95rem var(--f-body);cursor:pointer;font-variant-numeric:tabular-nums}
-.slots button.night{border-style:dashed}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slots button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;font:700 .95rem var(--f-body);cursor:pointer;font-variant-numeric:tabular-nums}
+.slots button b{font-family:var(--f-display);font-size:1.35rem;font-weight:900;text-transform:uppercase;line-height:1}
+.slots button span{font-size:.88rem;font-weight:600;opacity:.85}
+.slots button em{font-style:normal;font-weight:800;font-size:1.05rem}
 .slots button[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .slots button.sel{background:var(--pitch);border-color:var(--pitch);color:#fff}
 .slots-empty{color:var(--muted);font-size:.92rem;padding:10px 0}
@@ -287,7 +292,7 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
   .hero .wrap,.court,.book{grid-template-columns:1fr}
   .hero-media{width:min(230px,62%)}
   .events{grid-template-columns:1fr 1fr}
-  .zones,.steps{grid-template-columns:1fr}
+  .zones,.steps,.prices{grid-template-columns:1fr}
   .testi{grid-template-columns:1fr}
   .faq{grid-template-columns:1fr}
   .ticket{position:static}
@@ -326,7 +331,7 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
       <span class="eyebrow">La única cancha jabonosa de San Juan</span>
       <h1>El partido más resbaloso<em>de tu vida.</em></h1>
       <p class="only">No vas a encontrar otra igual en la provincia.</p>
-      <div class="price-tag"><s class="num">$200.000</s><strong class="num">$185.000</strong><span>Reservando con seña</span><small class="num">Seña del 50%: $92.500 · Evento de 4 horas y media</small></div>
+      <div class="price-tag"><s class="num" style="text-decoration:none">Promo lunes a jueves</s><strong class="num">$130.000</strong><span>Por turno de 3 horas</span><small class="num">Reservás con el 50% de seña · Viernes y fines de semana desde $145.000</small></div>
       <div class="cta-row">
         <a class="btn btn-main" href="#reservar">Ver fechas libres</a>
         <a class="btn btn-ghost" href="#precios">Precios y cobertura</a>
@@ -356,7 +361,7 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
       <div class="specs">
         <div><strong class="num">14 × 6 m</strong><span>de cancha armada</span></div>
         <div><strong>Piso acolchonado</strong><span>goma espuma debajo de la lona</span></div>
-        <div><strong class="num">4 ½ hs</strong><span>de juego por reserva</span></div>
+        <div><strong class="num">3 hs</strong><span>de juego por turno</span></div>
         <div><strong>Todo incluido</strong><span>armado, jabón, desarme y limpieza</span></div>
       </div>
     </div>
@@ -459,23 +464,30 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Precios temporada 2026/27</span>
-      <h2>Un precio, sin sorpresas</h2>
+      <h2>Elegí tu turno</h2>
     </div>
     <div class="prices">
-      <div class="score">
-        <span class="lbl">Horario de día</span>
-        <div><s class="muted num">$200.000</s><div class="big num">$185.000</div></div>
-        <p class="muted">Precio reservando con seña. Incluye armado, agua y jabón, desarme y limpieza.</p>
-        <ul><li><span>Seña para congelar la fecha (50%)</span><b>$92.500</b></li><li><span>Saldo el día del evento</span><b>$92.500</b></li></ul>
-      </div>
       <div class="score night">
-        <span class="lbl">Horario de noche · inicio 00:00</span>
-        <div><span class="muted">&nbsp;</span><div class="big num">$200.000</div></div>
-        <p class="muted">Para eventos que arrancan a la medianoche.</p>
-        <ul><li><span>Seña para congelar la fecha (50%)</span><b>$100.000</b></li><li><span>Saldo el día del evento</span><b>$100.000</b></li></ul>
+        <span class="tag">Promo exclusiva</span>
+        <span class="lbl">Lunes a jueves</span>
+        <div class="big num">$130.000</div>
+        <p class="muted">Cualquiera de los dos turnos. Seña del 50%: $65.000.</p>
+        <ul><li><span class="t">Turno 1<small>14:00 a 17:00</small></span><b>$130.000</b></li><li><span class="t">Turno 2<small>18:30 a 21:30</small></span><b>$130.000</b></li></ul>
+      </div>
+      <div class="score">
+        <span class="lbl">Viernes</span>
+        <div class="big num">$145.000</div>
+        <p class="muted">Desde. Seña del 50% según el turno.</p>
+        <ul><li><span class="t">Turno 1<small>14:00 a 17:00</small></span><b>$150.000</b></li><li><span class="t">Turno 2<small>18:30 a 21:30</small></span><b>$145.000</b></li></ul>
+      </div>
+      <div class="score">
+        <span class="lbl">Sábados, domingos y feriados</span>
+        <div class="big num">$155.000</div>
+        <p class="muted">Desde. Seña del 50% según el turno.</p>
+        <ul><li><span class="t">Turno 1<small>14:00 a 17:00</small></span><b>$160.000</b></li><li><span class="t">Turno 2<small>18:30 a 21:30</small></span><b>$155.000</b></li></ul>
       </div>
     </div>
-    <p class="note">La fecha queda reservada recién cuando se abona la seña del 50% por transferencia. No alquilamos el 24, 25 y 31 de diciembre ni el 1 de enero.</p>
+    <p class="note">Cada turno dura 3 horas e incluye armado, agua y jabón, desarme y limpieza. La fecha queda reservada recién cuando se abona la seña del 50% por transferencia. No alquilamos el 24, 25 y 31 de diciembre ni el 1 de enero.</p>
 
     <div class="sec-head" style="margin-top:56px">
       <span class="eyebrow">Cobertura y envío</span>
@@ -494,7 +506,7 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Cómo reservar</span><h2>Tres pasos y listo</h2></div>
     <div class="steps">
-      <div class="step"><p><b>Elegí fecha y horario</b>En el calendario de abajo ves qué días y horarios están libres.</p></div>
+      <div class="step"><p><b>Elegí fecha y turno</b>En el calendario de abajo ves qué días y turnos están libres.</p></div>
       <div class="step"><p><b>Completá tus datos</b>Dónde es el evento y qué festejan. Te calculamos el total y la seña al instante.</p></div>
       <div class="step"><p><b>Confirmá por WhatsApp</b>Nos llega tu reserva completa y te pasamos el alias. Con la seña, la fecha ya es tuya.</p></div>
     </div>
@@ -521,8 +533,8 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
         </fieldset>
 
         <fieldset>
-          <legend><i>3</i>Horario de inicio</legend>
-          <p class="hint" id="slotHint">Elegí primero una fecha. Cada reserva dura <span class="num" id="durTxt">4 horas y media</span>. El inicio a las 00:00 (borde punteado) es tarifa noche.</p>
+          <legend><i>3</i>Turno</legend>
+          <p class="hint" id="slotHint">Elegí primero una fecha. Hay 2 turnos de 3 horas y el precio depende del día. <span id="calEstado"></span></p>
           <div class="slots" id="slots"></div>
         </fieldset>
 
@@ -556,9 +568,9 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
         <div class="ticket-body">
           <div class="row"><span>Evento</span><b id="tkTipo">—</b></div>
           <div class="row"><span>Fecha</span><b id="tkFecha">—</b></div>
-          <div class="row"><span>Horario</span><b id="tkHora">—</b></div>
+          <div class="row"><span>Turno</span><b id="tkHora">—</b></div>
           <div class="row"><span>Lugar</span><b id="tkLugar">—</b></div>
-          <div class="row"><span>Cancha (<span id="tkTarifa">día</span>)</span><b id="tkCancha" class="num">$185.000</b></div>
+          <div class="row"><span>Cancha (<span id="tkTarifa">turno</span>)</span><b id="tkCancha" class="num">—</b></div>
           <div class="row"><span>Envío</span><b id="tkEnvio" class="num">—</b></div>
           <div class="row total"><span>Total</span><b id="tkTotal" class="num">—</b></div>
           <div class="row sena"><span>Seña 50% para reservar</span><b id="tkSena" class="num">—</b></div>
@@ -583,7 +595,7 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Preguntas frecuentes</span><h2>Antes de reservar</h2></div>
     <div class="faq">
-      <details><summary>¿Cuánto tiempo dura el alquiler?</summary><p>Cada reserva incluye 4 horas y media de juego. El armado y el llenado los hacemos antes del horario que elegiste.</p></details>
+      <details><summary>¿Cuánto tiempo dura el alquiler?</summary><p>Cada turno dura 3 horas: el Turno 1 es de 14:00 a 17:00 y el Turno 2 de 18:30 a 21:30. El armado y el llenado los hacemos antes del turno que elegiste.</p></details>
       <details><summary>¿Qué incluye el precio?</summary><p>Traslado hasta 20 km del centro sin cargo, armado, jabón, desarme y limpieza de la cancha. Vos solo te encargás de divertirte.</p></details>
       <details><summary>¿Qué necesito en el lugar?</summary><p>Solo una conexión eléctrica cerca de donde se arma la cancha. El lugar tiene que ser plano y despejado, donde entren los 14 × 6 m, mejor si es pasto y sin piedras ni ramas.</p></details>
       <details><summary>¿Cuánto cuesta el envío?</summary><p>Hasta 20 km del centro de San Juan es sin cargo, incluido Médano de Oro. Pasando los 20 km se suman $10.000 cada 10 km. Angaco, San Martín y 25 de Mayo son a consultar.</p></details>
@@ -592,7 +604,7 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
       <details><summary>¿Desde qué edad se puede jugar?</summary><p>Es apta para chicos y grandes. Recomendamos separar los partidos por edades y que siempre haya un adulto mirando.</p></details>
       <details><summary>¿Se queda alguien cuidando la cancha o animando el evento?</summary><p>No. Nuestro servicio es el alquiler de la cancha: la llevamos, la armamos, la preparamos y al final la desarmamos y limpiamos. No incluye animadores ni personal de cuidado durante el evento. La supervisión de los participantes, y en especial de los menores de edad, es responsabilidad de los organizadores y de los padres o adultos a cargo.</p></details>
       <details><summary>¿Qué pasa si llueve o hay viento fuerte?</summary><p>Si el clima no permite usar la cancha con seguridad, reprogramamos la fecha sin perder la seña.</p></details>
-      <details><summary>¿Hay tarifa de noche?</summary><p>Sí. Los eventos que arrancan a la medianoche (00:00) tienen tarifa noche de $200.000 con seña. Cualquier inicio antes de esa hora es tarifa día.</p></details>
+      <details><summary>¿Cuánto sale cada turno?</summary><p>De lunes a jueves hay una promo exclusiva de $130.000 en los dos turnos. Los viernes, el Turno 1 sale $150.000 y el Turno 2 $145.000. Sábados, domingos y feriados, el Turno 1 sale $160.000 y el Turno 2 $155.000. Siempre se reserva con el 50% de seña.</p></details>
     </div>
   </div>
 </section>
@@ -616,21 +628,26 @@ header.top{background:color-mix(in srgb,var(--surface) 94%,transparent)}
 const CONFIG = {
   whatsapp: "5492645182184",            // sin +, sin espacios
   whatsappTexto: "+54 9 264 518-2184",
-  precioLista: 200000,
-  precioDia: 185000,                    // con seña
-  precioNoche: 200000,                  // con seña
-  nocheDesde: 24,                       // hora de inicio a partir de la cual es tarifa noche
-  duracionHs: 4.5,                      // horas de juego por reserva
-  margenMin: 105,                       // minutos entre eventos (limpiar, vaciar, trasladar)
-  primerInicio: 10, ultimoInicio: 24,   // 24 = medianoche
-  pasoMin: 30,
+  // Turnos de 3 horas (minutos desde las 00:00)
+  turnos: [
+    {n:1, desde:"14:00", hasta:"17:00"},
+    {n:2, desde:"18:30", hasta:"21:30"},
+  ],
+  // Precio por turno según el día: [Turno 1, Turno 2]
+  precios: {
+    semana:  [130000, 130000],   // lunes a jueves (promo exclusiva)
+    viernes: [150000, 145000],
+    finde:   [160000, 155000],   // sábados, domingos y feriados
+  },
+  feriados: ["2026-12-25","2027-01-01","2027-02-08","2027-02-09","2027-03-24","2027-03-26"],
+  // Disponibilidad desde Google Calendar (URL del script publicado). Vacío = solo la lista "ocupados".
+  calendarioURL: "",
   envioGratisKm: 20,                    // sin cargo hasta estos km del centro
   envioTramoKm: 10, envioPorTramo: 10000,  // después: $10.000 cada 10 km
   temporadaHasta: "2027-03-31",
   bloqueadas: ["12-24","12-25","12-31","01-01"],  // MM-DD, todos los años
-  // Reservas confirmadas (con seña). Para día completo: {fecha:"2026-12-12", completo:true}
+  // Reservas cargadas a mano (además del calendario). Turno: {fecha:"2026-12-20", turno:1}. Día completo: {fecha:"2026-12-20", completo:true}
   ocupados: [
-    // {fecha:"2026-11-21", inicio:"16:00"},
   ],
 };
 const DEPTOS = [   // km: distancia aproximada al centro de San Juan (para estimar el envío)
@@ -651,13 +668,12 @@ const hhmm = m => { const h = Math.floor(m/60)%24; return pad(h)+":"+pad(m%60); 
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 
-const state = { tipo:"", fecha:"", inicio:null, depto:"" };
-const DUR = CONFIG.duracionHs*60;
-const DUR_TXT = CONFIG.duracionHs%1 ? Math.floor(CONFIG.duracionHs)+" horas y media" : CONFIG.duracionHs+" horas";
+const state = { tipo:"", fecha:"", turno:null, depto:"" };
+const TURNOS = CONFIG.turnos.map(t=>({...t, a:toMin(t.desde), b:toMin(t.hasta)}));
+let OCUP = CONFIG.ocupados.slice();   // {fecha, turno} | {fecha, completo}
 
 $("#waNum").textContent = CONFIG.whatsappTexto;
 $("#footNum").textContent = CONFIG.whatsappTexto;
-$("#durTxt").textContent = DUR_TXT;
 
 /* Tipos */
 TIPOS.forEach((t,i)=>{
@@ -677,24 +693,49 @@ $("#acepto").addEventListener("change",render);
 const hoy = new Date(); hoy.setHours(0,0,0,0);
 const minFecha = new Date(hoy); minFecha.setDate(minFecha.getDate()+1);
 const maxFecha = new Date(CONFIG.temporadaHasta+"T00:00:00");
-function ocupadosDe(f){ return CONFIG.ocupados.filter(o=>o.fecha===f); }
+function ocupadosDe(f){ return OCUP.filter(o=>o.fecha===f); }
+function libre(f,n){ return !ocupadosDe(f).some(o=>o.completo || o.turno===n); }
+function turnosLibres(f){ return TURNOS.filter(t=>libre(f,t.n)); }
 function fechaBloqueada(d){
   const f = iso(d);
   if (d < minFecha || d > maxFecha) return true;
   if (CONFIG.bloqueadas.includes(f.slice(5))) return true;
-  if (ocupadosDe(f).some(o=>o.completo)) return true;
-  return slotsLibres(f).length===0;
+  return turnosLibres(f).length===0;
 }
-function todosLosSlots(){ const a=[]; for(let m=CONFIG.primerInicio*60;m<=CONFIG.ultimoInicio*60;m+=CONFIG.pasoMin)a.push(m); return a; }
-function libre(f,m){
-  return !ocupadosDe(f).some(o=>{
-    if(o.completo) return true;
-    const s = toMin(o.inicio);
-    return m < s + DUR + CONFIG.margenMin && m + DUR + CONFIG.margenMin > s;
-  });
+function tipoDia(f){
+  const d = new Date(f+"T00:00:00").getDay();
+  if (CONFIG.feriados.includes(f) || d===0 || d===6) return "finde";
+  return d===5 ? "viernes" : "semana";
 }
-function slotsLibres(f){ return todosLosSlots().filter(m=>libre(f,m)); }
-const esNoche = m => m >= CONFIG.nocheDesde*60;
+const TIPO_TXT = {semana:"promo lunes a jueves", viernes:"viernes", finde:"fin de semana / feriado"};
+function precioTurno(f,n){ return CONFIG.precios[tipoDia(f)][n-1]; }
+
+/* Lee los turnos ocupados del Google Calendar */
+function cargarCalendario(){
+  if(!CONFIG.calendarioURL) return;
+  const est = $("#calEstado"); est.textContent = "Cargando disponibilidad…";
+  const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 10000);
+  fetch(CONFIG.calendarioURL, {signal:ctl.signal}).then(r=>r.json()).then(data=>{
+    clearTimeout(to);
+    (data.eventos||[]).forEach(ev=>{
+      if(ev.todoElDia){
+        for(let d=new Date(ev.inicio+"T00:00:00"); iso(d)<ev.fin; d.setDate(d.getDate()+1)) OCUP.push({fecha:iso(d), completo:true});
+        return;
+      }
+      const s = new Date(ev.inicio), e = new Date(ev.fin);
+      for(let d=new Date(s.getFullYear(),s.getMonth(),s.getDate()); d<e; d.setDate(d.getDate()+1)){
+        const f = iso(d);
+        TURNOS.forEach(t=>{
+          const ta = new Date(f+"T"+t.desde+":00"), tb = new Date(f+"T"+t.hasta+":00");
+          if(s<tb && e>ta) OCUP.push({fecha:f, turno:t.n});
+        });
+      }
+    });
+    est.textContent = "";
+    if(state.fecha && state.turno && !libre(state.fecha,state.turno)) state.turno=null;
+    render();
+  }).catch(()=>{ clearTimeout(to); est.textContent = "No pudimos cargar la disponibilidad en este momento: te la confirmamos por WhatsApp."; });
+}
 
 /* Calendario */
 let vista = new Date(minFecha.getFullYear(), minFecha.getMonth(), 1);
@@ -717,7 +758,7 @@ function renderCal(){
     if (!bloq && ocupadosDe(f).length) b.classList.add("busy");
     if (state.fecha===f) b.classList.add("sel");
     b.setAttribute("aria-label", `${DIAS[dt.getDay()]} ${d} de ${MESES[dt.getMonth()]}${bloq?", no disponible":""}`);
-    b.addEventListener("click",()=>{ state.fecha=f; if(state.inicio!==null && !libre(f,state.inicio)) state.inicio=null; render(); });
+    b.addEventListener("click",()=>{ state.fecha=f; if(state.turno && !libre(f,state.turno)) state.turno=null; render(); });
     g.appendChild(b);
   }
 }
@@ -726,40 +767,38 @@ $("#calNext").addEventListener("click",()=>{ vista.setMonth(vista.getMonth()+1);
 
 function renderSlots(){
   const box = $("#slots"); box.innerHTML="";
-  if(!state.fecha){ box.innerHTML='<p class="slots-empty">Elegí una fecha en el calendario para ver los horarios.</p>'; return; }
-  todosLosSlots().forEach(m=>{
+  if(!state.fecha){ box.innerHTML='<p class="slots-empty">Elegí una fecha en el calendario para ver los turnos.</p>'; return; }
+  TURNOS.forEach(t=>{
     const b=document.createElement("button"); b.type="button";
-    b.textContent = m===24*60 ? "00:00" : hhmm(m);
-    if(esNoche(m)) b.classList.add("night");
-    b.disabled = !libre(state.fecha,m);
-    if(state.inicio===m) b.classList.add("sel");
-    b.setAttribute("aria-label", `Inicio ${b.textContent}${esNoche(m)?", tarifa noche":""}${b.disabled?", ocupado":""}`);
-    b.addEventListener("click",()=>{ state.inicio=m; render(); });
+    const ok = libre(state.fecha,t.n);
+    b.innerHTML = `<b>Turno ${t.n}</b><span>${t.desde} a ${t.hasta}</span><em class="num">${ok?fmt(precioTurno(state.fecha,t.n)):"Ocupado"}</em>`;
+    b.disabled = !ok;
+    if(state.turno===t.n) b.classList.add("sel");
+    b.setAttribute("aria-label", `Turno ${t.n}, de ${t.desde} a ${t.hasta}, ${ok?fmt(precioTurno(state.fecha,t.n)):"ocupado"}`);
+    b.addEventListener("click",()=>{ state.turno=t.n; render(); });
     box.appendChild(b);
   });
 }
-
 function fechaLarga(f){ const d=new Date(f+"T00:00:00"); return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; }
 function fechaCorta(f){ const [y,m,d]=f.split("-"); return `${d}/${m}/${y}`; }
 
 function calc(){
   const dep = DEPTOS.find(d=>d.n===state.depto)||{};
   const zona = dep.z || 0;
-  const noche = state.inicio!==null && esNoche(state.inicio);
-  const cancha = noche ? CONFIG.precioNoche : CONFIG.precioDia;
+  const cancha = state.fecha && state.turno ? precioTurno(state.fecha,state.turno) : 0;
   const envio = zona===1 ? 0 : zona===2 ? Math.ceil(Math.max(0,(dep.km||0)-CONFIG.envioGratisKm)/CONFIG.envioTramoKm)*CONFIG.envioPorTramo : null;
   const total = envio===null ? cancha : cancha + envio;
-  return { zona, noche, cancha, envio, total, sena: Math.round(total/2), saldo: total - Math.round(total/2) };
+  return { zona, cancha, envio, total, sena: Math.round(total/2), saldo: total - Math.round(total/2) };
 }
 
 function buildMsg(c){
-  const ini = state.inicio, fin = ini + DUR;
+  const t = TURNOS.find(x=>x.n===state.turno);
   const L = [];
   L.push("¡Hola! Quiero reservar la Cancha Jabonosa ⚽🫧");
   L.push("");
   L.push(`🎉 Evento: ${state.tipo}`);
   L.push(`📅 Fecha: ${fechaLarga(state.fecha)} (${fechaCorta(state.fecha)})`);
-  L.push(`⏰ Horario: ${hhmm(ini)}${ini>=1440?" (medianoche)":""} a ${hhmm(fin)} (${DUR_TXT}) · tarifa ${c.noche?"noche":"día"}`);
+  L.push(`⏰ Turno ${t.n}: ${t.desde} a ${t.hasta} (3 horas) · ${TIPO_TXT[tipoDia(state.fecha)]}`);
   L.push(`👤 Nombre: ${$("#nombre").value.trim()}`);
   L.push(`📍 Lugar: ${$("#direccion").value.trim()}, ${state.depto}`);
   if($("#maps").value.trim()) L.push(`🗺️ Ubicación: ${$("#maps").value.trim()}`);
@@ -791,10 +830,11 @@ function render(){
   // ticket
   $("#tkTipo").textContent = state.tipo || "—";
   $("#tkFecha").textContent = state.fecha ? fechaLarga(state.fecha) : "—";
-  $("#tkHora").textContent = state.inicio!==null ? `${hhmm(state.inicio)} a ${hhmm(state.inicio+DUR)}` : "—";
+  const tt = TURNOS.find(x=>x.n===state.turno);
+  $("#tkHora").textContent = tt ? `${tt.n} · ${tt.desde} a ${tt.hasta}` : "—";
   $("#tkLugar").textContent = state.depto || "—";
-  $("#tkTarifa").textContent = c.noche ? "noche" : "día";
-  $("#tkCancha").textContent = fmt(c.cancha);
+  $("#tkTarifa").textContent = state.fecha ? TIPO_TXT[tipoDia(state.fecha)] : "turno";
+  $("#tkCancha").textContent = c.cancha ? fmt(c.cancha) : "—";
   $("#tkEnvio").textContent = !state.depto ? "—" : c.envio===null ? (c.zona===4?"Sin cobertura":"A confirmar") : c.envio===0 ? "Sin cargo" : "Est. " + fmt(c.envio);
   $("#tkTotal").textContent = state.depto && c.zona!==4 ? fmt(c.total)+(c.envio===null?" + envío":"") : "—";
   $("#tkSena").textContent = state.depto && c.zona!==4 ? fmt(c.sena) : "—";
@@ -803,7 +843,7 @@ function render(){
   const faltan = [];
   if(!state.tipo) faltan.push("qué festejan");
   if(!state.fecha) faltan.push("la fecha");
-  if(state.inicio===null) faltan.push("el horario");
+  if(!state.turno) faltan.push("el turno");
   if(!state.depto) faltan.push("el departamento");
   if(!$("#direccion").value.trim()) faltan.push("la dirección");
   if(!$("#nombre").value.trim()) faltan.push("tu nombre");
@@ -834,6 +874,7 @@ $("#copyBtn").addEventListener("click", async ()=>{
 $("#bookForm").addEventListener("submit", e=>e.preventDefault());
 
 render();
+cargarCalendario();
 
 /* Carrusel de fotos */
 (function(){
