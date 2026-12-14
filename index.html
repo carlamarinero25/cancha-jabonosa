@@ -641,7 +641,7 @@ const CONFIG = {
   },
   feriados: ["2026-12-25","2027-01-01","2027-02-08","2027-02-09","2027-03-24","2027-03-26"],
   // Disponibilidad desde Google Calendar (URL del script publicado). Vacío = solo la lista "ocupados".
-  calendarioURL: "",
+  calendarioURL: "https://script.google.com/macros/s/AKfycbxi33DrfP9ZwF2AcX0pxN-UQ4copbVA-fAfxl-p6EgjPK9uaeNDRYBcCvJ8YE0SPc0-sw/exec",
   envioGratisKm: 20,                    // sin cargo hasta estos km del centro
   envioTramoKm: 10, envioPorTramo: 10000,  // después: $10.000 cada 10 km
   temporadaHasta: "2027-03-31",
@@ -722,7 +722,9 @@ function cargarCalendario(){
         for(let d=new Date(ev.inicio+"T00:00:00"); iso(d)<ev.fin; d.setDate(d.getDate()+1)) OCUP.push({fecha:iso(d), completo:true});
         return;
       }
-      const s = new Date(ev.inicio), e = new Date(ev.fin);
+      // Cada reserva ocupa al menos 3 horas desde su inicio, más 1 hora antes y después (armado y traslado)
+      const i0 = new Date(ev.inicio), f0 = new Date(ev.fin), H = 3600000;
+      const s = new Date(i0.getTime() - H), e = new Date(Math.max(f0.getTime(), i0.getTime() + 3*H) + H);
       for(let d=new Date(s.getFullYear(),s.getMonth(),s.getDate()); d<e; d.setDate(d.getDate()+1)){
         const f = iso(d);
         TURNOS.forEach(t=>{
